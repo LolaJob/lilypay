@@ -427,7 +427,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     setTimeout(() => {
       if (currentUser) loadTransactions();
     }, 300);
-  }
+  } is
 });
 
 (async function init() {
@@ -442,5 +442,5 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 </script>
 </body>
 </html>
-const SUPABASE_URL = "https://cpvccwzhwuinkxlmvknc.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://cpvccwzhwuinkxlmvknc.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_y_gavB7wJgtz24Qpy1HTHA_eUcpVTRq";
