@@ -1,258 +1,232 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111827">
-<link rel="manifest" href="manifest.webmanifest">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426">
 <title>LilyPay</title>
+
 <style>
 :root {
-  color-scheme: dark;
   --bg: #0b1020;
-  --panel: #151d32;
-  --muted: #9aa7c2;
+  --panel: #171f35;
   --text: #f7f8ff;
-  --pink: #ff8fcb;
+  --muted: #9aa7c2;
+  --pink: #f08dc9;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: radial-gradient(circle at 85% 0%, #30254d 0, transparent 36%), var(--bg);
-  color: var(--text);
-  font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   min-height: 100vh;
+  background: radial-gradient(circle at top right,#38274f,transparent 40%),var(--bg);
+  color: var(--text);
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-main { max-width: 520px; margin: auto; padding: 26px 18px 48px; }
-.top { display: flex; align-items: center; justify-content: space-between; }
-.logo { font-size: 25px; font-weight: 800; letter-spacing: -1px; }
-.logo span { color: var(--pink); }
-.demo { font-size: 11px; color: #ffd9ec; border: 1px solid #704766; padding: 7px 10px; border-radius: 20px; }
-h1 { font-size: 29px; margin: 30px 0 6px; }
-.sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+main { max-width: 520px; margin: auto; padding: 25px 18px 45px; }
+.top { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:26px; font-weight:800; }
+.logo span { color:var(--pink); }
+.demo { font-size:11px; border:1px solid #704766; padding:7px 12px; border-radius:20px; }
+h1 { font-size:29px; margin:30px 0 7px; }
+.sub,.muted { color:var(--muted); font-size:13px; }
 .card {
-  height: 205px;
-  border-radius: 24px;
-  padding: 22px;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(130deg,#6f56c8,#b56baf 58%,#ef9bbd);
-  box-shadow: 0 18px 45px #0006;
-  transition: transform .35s;
+  height:205px; padding:23px; border-radius:24px;
+  background:linear-gradient(130deg,#6f56c8,#b56baf,#ef9bbd);
+  box-shadow:0 18px 45px #0006;
+  margin-top:20px;
 }
-.card.blue { background: linear-gradient(130deg,#176c9b,#4e8acb,#8bc5df); }
-.card.green { background: linear-gradient(130deg,#176d61,#54a68d,#b0d7a2); }
-.card.dark { background: linear-gradient(130deg,#24283d,#54536e,#a19ab7); }
-.card-head { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
-.chip { width:35px; height:26px; border-radius:7px; background:linear-gradient(135deg,#f6df9e,#b4a16d); }
-.card-number { font-size:19px; letter-spacing:2px; margin-top:35px; }
-.card-foot { display:flex; justify-content:space-between; align-items:end; margin-top:18px; font-size:12px; }
-.brand { font-size:19px; font-weight:800; font-style:italic; }
-.dots { display:flex; justify-content:center; gap:7px; margin:14px; }
-.dot { width:6px; height:6px; padding:0; border:0; background:#59627b; border-radius:50%; }
-.dot.active { background:var(--pink); width:18px; border-radius:9px; }
+.card.blue { background:linear-gradient(130deg,#176c9b,#4e8acb,#8bc5df); }
+.card.green { background:linear-gradient(130deg,#176d61,#54a68d,#b0d7a2); }
+.card.dark { background:linear-gradient(130deg,#24283d,#54536e,#a19ab7); }
+.card-head,.card-foot { display:flex; justify-content:space-between; }
+.card-head { font-weight:700; }
+.card-number { margin-top:38px; font-size:19px; letter-spacing:2px; }
+.card-foot { margin-top:24px; font-size:13px; }
+.dots { display:flex; justify-content:center; gap:8px; margin:15px; }
+.dot { border:0; width:8px; height:8px; border-radius:50%; background:#59627b; padding:0; }
+.dot.active { background:var(--pink); width:20px; border-radius:10px; }
 .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0; }
-.btn { border:0; border-radius:15px; padding:15px 12px; font-weight:700; font-size:14px; background:#242d46; color:white; }
-.btn.primary { background:linear-gradient(100deg,#a77bff,#f08dc9); color:#171326; }
-.btn:disabled { opacity:.6; }
+button { cursor:pointer; }
+.btn {
+  border:0; border-radius:14px; padding:14px 10px;
+  font-size:14px; font-weight:700; background:#29334d; color:white;
+}
+.primary { background:linear-gradient(100deg,#a77bff,#f08dc9); color:#171326; }
 .panel { background:var(--panel); border:1px solid #29334d; border-radius:20px; padding:18px; margin-top:16px; }
 .panel h2 { font-size:17px; margin:0 0 14px; }
-.row { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-.muted { color:var(--muted); font-size:13px; }
-.transaction { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid #29334d; }
-.bubble { width:39px; height:39px; border-radius:13px; background:#29334d; display:grid; place-items:center; }
-.amount { margin-left:auto; font-weight:700; font-size:14px; }
-.empty { color:var(--muted); font-size:13px; padding:8px 0; }
 label { display:block; font-size:12px; color:#bac4da; margin:13px 0 6px; }
-input,select { width:100%; border:1px solid #3b4662; background:#0f172a; color:white; border-radius:12px; padding:13px; font-size:15px; }
-.modal { position:fixed; inset:0; background:#050816c9; display:none; align-items:end; justify-content:center; padding:12px; }
-.modal.show { display:flex; }
-.sheet { width:min(100%,500px); background:#171f35; border:1px solid #34405c; border-radius:24px; padding:22px; }
-.close { float:right; background:none; border:0; color:#aab5cd; font-size:22px; }
-.note,.field-hint { font-size:11px; color:var(--muted); line-height:1.45; }
-.toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px); background:#f5d6e9; color:#25172a; padding:12px 17px; border-radius:14px; font-size:13px; font-weight:700; opacity:0; transition:.25s; pointer-events:none; z-index:5; }
-.toast.show { opacity:1; transform:translate(-50%,0); }
-footer { text-align:center; color:#71809e; font-size:11px; line-height:1.5; margin:24px 4px; }
+input,select {
+  width:100%; padding:13px; border-radius:12px;
+  border:1px solid #3b4662; background:#0f172a; color:white; font-size:15px;
+}
 .auth-actions { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px; }
-.status { font-size:13px; color:#c9d2e8; line-height:1.5; overflow-wrap:anywhere; }
+.row { display:flex; justify-content:space-between; align-items:center; }
+.transaction { display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid #29334d; }
+.bubble { width:38px; height:38px; border-radius:12px; background:#29334d; display:grid; place-items:center; }
+.amount { margin-left:auto; font-size:13px; }
+.empty { color:var(--muted); font-size:13px; padding:8px 0; }
+.modal { display:none; position:fixed; inset:0; background:#000b; align-items:end; justify-content:center; padding:12px; }
+.modal.show { display:flex; }
+.sheet { width:100%; max-width:500px; background:var(--panel); padding:22px; border-radius:24px; }
+.close { float:right; background:none; color:white; border:0; font-size:23px; }
+.toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#f5d6e9; color:#25172a; padding:12px 17px; border-radius:13px; opacity:0; pointer-events:none; }
+.toast.show { opacity:1; }
+footer { text-align:center; color:#71809e; font-size:11px; margin:25px 0; line-height:1.6; }
 </style>
 </head>
+
 <body>
 <main>
- <div class="top">
-  <div class="logo">lily<span>pay</span></div>
-  <div class="demo">DEMO MODE</div>
- </div>
- <h1>Твои карты</h1>
- <p class="sub">Демонстрационный кошелёк · без банковских данных</p>
- <div id="cardArea"></div>
- <div class="dots" id="dots"></div>
- <div class="actions">
-  <button class="btn primary" id="addBtn">＋ Добавить карту</button>
-  <button class="btn" id="payBtn">✦ Тест оплаты</button>
- </div>
-
- <section class="panel" id="accountPanel">
-  <h2>Аккаунт LilyPay</h2>
-  <div id="accountStatus" class="status">
-   Ты не вошёл в аккаунт. Можно пользоваться демоверсией.
+  <div class="top">
+    <div class="logo">lily<span>pay</span></div>
+    <div class="demo">DEMO MODE</div>
   </div>
-  <div id="authFields">
-   <label for="email">Электронная почта</label>
-   <input id="email" type="email" placeholder="name@example.com">
-   <label for="password">Пароль</label>
-   <input id="password" type="password" placeholder="Минимум 8 символов">
-   <div class="auth-actions">
-    <button class="btn primary" id="signUpBtn">Регистрация</button>
-    <button class="btn" id="signInBtn">Войти</button>
-   </div>
-   <button class="btn" id="signOutBtn" style="width:100%;margin-top:9px;display:none">
-    Выйти
-   </button>
-  </div>
-  <p class="field-hint">
-   Это тестовый аккаунт LilyPay. Не вводи банковские данные.
-  </p>
- </section>
 
- <section class="panel">
-  <div class="row">
-   <h2>Последние операции</h2>
-   <span class="muted" id="transactionCount">0</span>
-  </div>
-  <div id="transactions"></div>
- </section>
+  <h1>Твои карты</h1>
+  <p class="sub">Демонстрационный кошелёк · без банковских данных</p>
 
- <footer>
-  LilyPay · Демонстрационная версия<br>
-  Тестовые операции не являются настоящими платежами.
- </footer>
+  <div id="cardArea"></div>
+  <div class="dots" id="dots"></div>
+
+  <div class="actions">
+    <button class="btn primary" id="addBtn">＋ Добавить карту</button>
+    <button class="btn" id="payBtn">✦ Тест оплаты</button>
+  </div>
+
+  <section class="panel">
+    <h2>Аккаунт LilyPay</h2>
+    <div id="accountStatus" class="muted">Гостевой режим</div>
+
+    <div id="authFields">
+      <label for="email">Электронная почта</label>
+      <input id="email" type="email" placeholder="name@example.com">
+
+      <label for="password">Пароль</label>
+      <input id="password" type="password" placeholder="Минимум 8 символов">
+
+      <div class="auth-actions">
+        <button class="btn primary" id="signUpBtn">Регистрация</button>
+        <button class="btn" id="signInBtn">Войти</button>
+      </div>
+      <button class="btn" id="signOutBtn" style="display:none;width:100%;margin-top:9px">Выйти</button>
+    </div>
+    <p class="muted">Используй только отдельный тестовый пароль. Не вводи банковские данные.</p>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <h2>Последние операции</h2>
+      <span class="muted" id="transactionCount">0</span>
+    </div>
+    <div id="transactions"></div>
+  </section>
+
+  <footer>
+    LilyPay · Демонстрационная версия<br>
+    Тестовые операции не являются настоящими платежами.
+  </footer>
 </main>
 
 <div class="modal" id="addModal">
- <div class="sheet">
-  <button class="close" id="closeModal">×</button>
-  <h2>Добавить демокарту</h2>
-
-  <label for="cardName">Название карты</label>
-  <input id="cardName" maxlength="24" placeholder="Например, Моя карта">
-
-  <label for="cardColor">Цвет</label>
-  <select id="cardColor">
-   <option value="pink">Розовый</option>
-   <option value="blue">Синий</option>
-   <option value="green">Зелёный</option>
-   <option value="dark">Тёмный</option>
-  </select>
-
-  <button class="btn primary" id="saveCardBtn" style="width:100%;margin-top:18px">
-   Сохранить
-  </button>
-  <p class="note">Создаётся только внешний макет карты. Не вводи номер настоящей карты.</p>
- </div>
+  <div class="sheet">
+    <button class="close" id="closeModal">×</button>
+    <h2>Добавить демокарту</h2>
+    <label for="cardName">Название карты</label>
+    <input id="cardName" maxlength="24" placeholder="Моя карта">
+    <label for="cardColor">Цвет</label>
+    <select id="cardColor">
+      <option value="pink">Розовый</option>
+      <option value="blue">Синий</option>
+      <option value="green">Зелёный</option>
+      <option value="dark">Тёмный</option>
+    </select>
+    <button class="btn primary" id="saveCardBtn" style="width:100%;margin-top:18px">Сохранить</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+"use strict";
+
+// Вставь URL проекта и публичный Publishable Key из Supabase.
 const SUPABASE_URL = "ВСТАВЬ_PROJECT_URL";
 const SUPABASE_PUBLISHABLE_KEY = "ВСТАВЬ_PUBLISHABLE_KEY";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+let supabaseClient = null;
+
+if (
+  window.supabase &&
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_URL.endsWith(".supabase.co") &&
+  SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
+) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+}
 
 const $ = id => document.getElementById(id);
 
 let cards = JSON.parse(localStorage.getItem("lilypay_cards") || "null") || [
-  {name:"LilyPay", color:"pink"},
-  {name:"Моя карта", color:"blue"}
+  {name:"LilyPay",color:"pink"},
+  {name:"Моя карта",color:"blue"}
 ];
 
 let selectedCard = 0;
-let transactions = JSON.parse(
-  localStorage.getItem("lilypay_transactions") || "[]"
-);
+let transactions = JSON.parse(localStorage.getItem("lilypay_transactions") || "[]");
 let currentUser = null;
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+  setTimeout(() => $("toast").classList.remove("show"), 2600);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
 
 function saveLocal() {
   localStorage.setItem("lilypay_cards", JSON.stringify(cards));
   localStorage.setItem("lilypay_transactions", JSON.stringify(transactions));
 }
 
-function showToast(message) {
-  $("toast").textContent = message;
-  $("toast").classList.add("show");
-
-  setTimeout(() => {
-    $("toast").classList.remove("show");
-  }, 2600);
-}
-</script>
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
 function renderCards() {
-  const area = $("cardArea");
-  area.innerHTML = "";
-
   const card = cards[selectedCard];
   if (!card) return;
 
-  const visual = document.createElement("div");
-  visual.className = "card " + card.color;
+  $("cardArea").innerHTML = `
+    <div class="card ${escapeHTML(card.color)}">
+      <div class="card-head"><span>LilyPay</span><span>DEMO</span></div>
+      <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div>
+      <div class="card-foot"><span>${escapeHTML(card.name)}</span><b>L</b></div>
+    </div>`;
 
-  visual.innerHTML = `
-    <div class="card-head">
-      <span>LilyPay</span>
-      <span>DEMO</span>
-    </div>
-    <div class="chip"></div>
-    <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div>
-    <div class="card-foot">
-      <span>${escapeHTML(card.name)}</span>
-      <span class="brand">L</span>
-    </div>
-  `;
+  $("dots").innerHTML = "";
 
-  area.appendChild(visual);
-
-  const dots = $("dots");
-  dots.innerHTML = "";
-
-  cards.forEach((item, index) => {
+  cards.forEach((cardItem,index) => {
     const dot = document.createElement("button");
     dot.className = "dot" + (index === selectedCard ? " active" : "");
-
     dot.addEventListener("click", () => {
       selectedCard = index;
       renderCards();
     });
-
-    dots.appendChild(dot);
+    $("dots").appendChild(dot);
   });
 }
 
 function renderTransactions() {
-  const container = $("transactions");
-  container.innerHTML = "";
-
   $("transactionCount").textContent = transactions.length;
+  $("transactions").innerHTML = "";
 
   if (!transactions.length) {
-    container.innerHTML =
-      '<div class="empty">Пока нет операций</div>';
+    $("transactions").innerHTML = '<div class="empty">Пока нет операций</div>';
     return;
   }
 
@@ -268,53 +242,37 @@ function renderTransactions() {
         <strong>${escapeHTML(tx.description)}</strong>
         <div class="muted">${date.toLocaleString("ru-RU")}</div>
       </div>
-      <strong class="amount">
-        ${Number(tx.amount).toFixed(2)}
-        ${escapeHTML(tx.currency || "EUR")}
-      </strong>
-    `;
+      <strong class="amount">${Number(tx.amount).toFixed(2)} ${escapeHTML(tx.currency || "EUR")}</strong>`;
 
-    container.appendChild(item);
+    $("transactions").appendChild(item);
   });
 }
 
 function renderAccount() {
-  const status = $("accountStatus");
-
-  if (!currentUser) {
-    status.innerHTML = `
-      <strong>Гостевой режим</strong><br>
-      Войди, чтобы сохранять операции в аккаунте.
-    `;
+  if (currentUser) {
+    $("accountStatus").textContent = currentUser.email || "Вход выполнен";
+    $("signOutBtn").style.display = "block";
+  } else {
+    $("accountStatus").textContent = "Гостевой режим";
     $("signOutBtn").style.display = "none";
-    return;
   }
-
-  const email = escapeHTML(currentUser.email || "");
-
-  status.innerHTML = `
-    <strong>${email}</strong>
-    <div class="muted">Аккаунт LilyPay</div>
-  `;
-
-  $("signOutBtn").style.display = "block";
 }
 
 async function loadTransactions() {
-  if (!currentUser) {
+  if (!currentUser || !supabaseClient) {
     renderTransactions();
     return;
   }
 
-  const {data, error} = await supabaseClient
+  const {data,error} = await supabaseClient
     .from("demo_transactions")
-    .select("id, description, amount, currency, created_at")
-    .eq("user_id", currentUser.id)
-    .order("created_at", {ascending:false})
+    .select("id,description,amount,currency,created_at")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false})
     .limit(50);
 
   if (error) {
-    showToast("Ошибка загрузки: " + error.message);
+    toast("Ошибка загрузки: " + error.message);
     return;
   }
 
@@ -322,24 +280,24 @@ async function loadTransactions() {
   renderTransactions();
 }
 
-async function saveTransaction(description, amount) {
+async function saveTransaction(description) {
   const record = {
     description,
-    amount,
-    currency: "EUR"
+    amount:0,
+    currency:"EUR"
   };
 
-  if (currentUser) {
+  if (currentUser && supabaseClient) {
     record.user_id = currentUser.id;
 
-    const {data, error} = await supabaseClient
+    const {data,error} = await supabaseClient
       .from("demo_transactions")
       .insert(record)
       .select()
       .single();
 
     if (error) {
-      showToast("Ошибка сохранения: " + error.message);
+      toast("Ошибка сохранения: " + error.message);
       return false;
     }
 
@@ -347,9 +305,8 @@ async function saveTransaction(description, amount) {
   } else {
     transactions.unshift({
       ...record,
-      created_at: new Date().toISOString()
+      created_at:new Date().toISOString()
     });
-
     saveLocal();
   }
 
@@ -370,91 +327,83 @@ $("saveCardBtn").addEventListener("click", () => {
   const color = $("cardColor").value;
 
   if (!name) {
-    showToast("Введи название карты");
+    toast("Введи название карты");
     return;
   }
 
   if (cards.length >= 8) {
-    showToast("Максимум 8 демокарт");
+    toast("Максимум 8 карт");
     return;
   }
 
-  cards.push({name, color});
+  cards.push({name,color});
   selectedCard = cards.length - 1;
-
   saveLocal();
   renderCards();
 
   $("cardName").value = "";
   $("addModal").classList.remove("show");
-
-  showToast("Демокарта добавлена");
+  toast("Демокарта добавлена");
 });
 
 $("payBtn").addEventListener("click", async () => {
   const card = cards[selectedCard];
   if (!card) return;
 
-  const button = $("payBtn");
-  button.disabled = true;
-  button.textContent = "Обработка…";
+  $("payBtn").disabled = true;
 
   try {
-    const saved = await saveTransaction(
-      "Тестовая операция · " + card.name,
-      0
-    );
-
-    if (saved) showToast("Тестовая операция сохранена!");
+    const saved = await saveTransaction("Тестовая операция · " + card.name);
+    if (saved) toast("Тестовая операция сохранена!");
   } catch (error) {
-    showToast("Ошибка: " + error.message);
+    toast("Ошибка: " + error.message);
   } finally {
-    button.disabled = false;
-    button.textContent = "✦ Тест оплаты";
+    $("payBtn").disabled = false;
   }
 });
 
 $("signUpBtn").addEventListener("click", async () => {
+  if (!supabaseClient) {
+    toast("Сначала настрой Supabase URL и Publishable Key");
+    return;
+  }
+
   const email = $("email").value.trim();
   const password = $("password").value;
 
   if (!email || password.length < 8) {
-    showToast("Укажи почту и пароль минимум из 8 символов");
+    toast("Проверь почту и пароль (минимум 8 символов)");
     return;
   }
 
-  const {data, error} = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
+  const {data,error} = await supabaseClient.auth.signUp({email,password});
 
-  if (error) {
-    showToast(error.message);
-  } else if (data.session) {
-    showToast("Аккаунт создан");
-  } else {
-    showToast("Проверь почту для подтверждения регистрации");
-  }
+  if (error) toast(error.message);
+  else if (data.session) toast("Аккаунт создан");
+  else toast("Проверь почту для подтверждения");
 });
 
 $("signInBtn").addEventListener("click", async () => {
+  if (!supabaseClient) {
+    toast("Сначала настрой Supabase");
+    return;
+  }
+
   const email = $("email").value.trim();
   const password = $("password").value;
 
-  const {error} = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  const {error} = await supabaseClient.auth.signInWithPassword({email,password});
 
-  if (error) showToast(error.message);
-  else showToast("Вход выполнен");
+  if (error) toast(error.message);
+  else toast("Вход выполнен");
 });
 
 $("signOutBtn").addEventListener("click", async () => {
-  const {error} = await supabaseClient.auth.signOut();
+  if (!supabaseClient) return;
 
-  if (error) showToast(error.message);
-  else showToast("Ты вышел из аккаунта");
+  const {error} = await supabaseClient.auth.signOut();
+  if (error) toast(error.message);
+  else toast("Выход выполнен");
 });
 
 async function handleAuth(session) {
@@ -462,42 +411,41 @@ async function handleAuth(session) {
   renderAccount();
 
   if (currentUser) {
-    const {error} = await supabaseClient
-      .from("profiles")
-      .upsert({
-        id: currentUser.id,
-        display_name: currentUser.email
-      });
-
-    if (error) showToast("Ошибка профиля: " + error.message);
-
     await loadTransactions();
   } else {
-    transactions = JSON.parse(
-      localStorage.getItem("lilypay_transactions") || "[]"
-    );
+    transactions = JSON.parse(localStorage.getItem("lilypay_transactions") || "[]");
     renderTransactions();
   }
 }
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  handleAuth(session);
-});
-
-(async function init() {
+async function init() {
   renderCards();
   renderTransactions();
   renderAccount();
 
-  const {data, error} = await supabaseClient.auth.getSession();
+  if (!supabaseClient) {
+    toast("Демо-режим: настрой Supabase для аккаунта");
+    return;
+  }
 
-  if (error) showToast(error.message);
+  const {data,error} = await supabaseClient.auth.getSession();
 
-  await handleAuth(data?.session || null);
-})();
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  await handleAuth(data.session);
+
+  supabaseClient.auth.onAuthStateChange((event,session) => {
+    setTimeout(() => handleAuth(session),0);
+  });
+}
+
+init();
 </script>
 </body>
 </html>
-   
+
 const SUPABASE_URL = "https://cpvccwzhwuinkxlmvknc.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_y_gavB7wJgtz24Qpy1HTHA_eUcpVTRq";
