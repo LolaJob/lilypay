@@ -427,9 +427,8 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     setTimeout(() => {
       if (currentUser) loadTransactions();
     }, 300);
-  } is
+  }
 });
-
 (async function init() {
   renderCards();
   renderTransactions();
