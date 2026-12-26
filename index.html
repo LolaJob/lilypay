@@ -420,8 +420,14 @@ async function handleAuth(session) {
   }
 }
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
+supabaseClient.auth.onAuthStateChange((event, session) => {
   handleAuth(session);
+
+  if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+    setTimeout(() => {
+      if (currentUser) loadTransactions();
+    }, 300);
+  }
 });
 
 (async function init() {
