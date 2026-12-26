@@ -174,18 +174,62 @@ function renderTransactions() {
 }
 
 function renderAccount() {
-  $("accountStatus").textContent = currentUser
-    ? "Выполнен вход: " + currentUser.email
-    : "Ты не вошёл в аккаунт. Можно пользоваться демоверсией.";
-  $("signOutBtn").style.display = currentUser ? "block" : "none";
-}
+  const status = $("accountStatus");
 
+  if (!currentUser) {
+    status.innerHTML = `
+      <strong>Гостевой режим</strong><br>
+      Войди, чтобы сохранять операции в аккаунте.
+    `;
+    $("signOutBtn").style.display = "none";
+    return;
+  }
+
+  const email = escapeHTML(currentUser.email || "");
+  const created = currentUser.created_at
+    ? new Date(currentUser.created_at).toLocaleDateString("ru-RU")
+    : "Неизвестно";
+
+  status.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="
+        width:46px;height:46px;border-radius:50%;
+        background:linear-gradient(135deg,#ed9acb,#a98bea);
+        display:grid;place-items:center;
+        color:white;font-size:20px;font-weight:700">
+        ${email.charAt(0).toUpperCase()}
+      </div>
+      <div>
+        <strong>${email}</strong>
+        <div class="muted">Аккаунт LilyPay</div>
+      </div>
+    </div>
+    <p class="muted">Дата регистрации: ${created}</p>
+  `;
+
+  $("signOutBtn").style.display = "block";
+}
 async function loadTransactions() {
   if (!currentUser) {
     renderTransactions();
     return;
   }
 
+  const {data, error} = await supabaseClient
+    .from("demo_transactions")
+    .select("id, description, amount, currency, created_at")
+    .eq("user_id", currentUser.id)
+    .order("created_at", {ascending:false})
+    .limit(50);
+
+  if (error) {
+    showToast("Ошибка загрузки истории: " + error.message);
+    return;
+  }
+
+  transactions = data || [];
+  renderTransactions();
+}
   const {data, error} = await supabaseClient
     .from("demo_transactions")
     .select("*")
@@ -211,14 +255,34 @@ async function saveTransaction(description, amount) {
   if (currentUser) {
     record.user_id = currentUser.id;
 
-    const {error} = await supabaseClient
+    const {data, error} = await supabaseClient
       .from("demo_transactions")
-      .insert(record);
+      .insert(record)
+      .select()
+      .single();
 
     if (error) {
-      showToast("Ошибка сохранения: " + error.message);
-      return;
+      showToast("Не удалось сохранить операцию: " + error.message);
+      return false;
     }
+
+    if (data) {
+      transactions.unshift(data);
+      renderTransactions();
+    }
+
+    return true;
+  }
+
+  transactions.push({
+    ...record,
+    created_at: new Date().toISOString()
+  });
+
+  saveLocal();
+  renderTransactions();
+  return true;
+}
 
     await loadTransactions();
   } else {
@@ -266,17 +330,29 @@ $("payBtn").addEventListener("click", async () => {
   const card = cards[selectedCard];
   if (!card) return;
 
-  $("payBtn").disabled = true;
-  $("payBtn").textContent = "Обработка…";
+  const button = $("payBtn");
+  button.disabled = true;
+  button.textContent = "Обработка…";
 
-  await new Promise(resolve => setTimeout(resolve, 700));
+  try {
+    await new Promise(resolve => setTimeout(resolve, 500));
 
-  await saveTransaction("Тестовая оплата · " + card.name, 0);
+    const saved = await saveTransaction(
+      "Тестовая операция · " + card.name,
+      0
+    );
 
-  $("payBtn").disabled = false;
-  $("payBtn").textContent = "✦ Тест оплаты";
-  showToast("Тестовая операция создана — реальные деньги не списаны");
+    if (saved) {
+      showToast("Операция сохранена!");
+    }
+  } catch (error) {
+    showToast("Ошибка: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "✦ Тест оплаты";
+  }
 });
+списаны");
 
 $("signUpBtn").addEventListener("click", async () => {
   const email = $("email").value.trim();
