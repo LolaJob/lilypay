@@ -1,0 +1,9 @@
+{
+  "name": "LilyPay Demo",
+  "short_name": "LilyPay",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "description": "Демонстрационный кошелёк без настоящих платежей"
+}

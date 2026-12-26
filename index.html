@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>LilyPay — прототип</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1b1d22;--muted:#a3a6af;--line:#30333b;--accent:#d9e3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f9;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:520px;margin:auto;padding:22px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin:10px 0 28px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.7px}.pill{font-size:11px;color:#cbd5ff;border:1px solid #444c67;border-radius:20px;padding:6px 9px}
+h1{font-size:29px;letter-spacing:-1px;margin:0 0 5px} .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.card{height:190px;border-radius:22px;padding:20px;position:relative;overflow:hidden;margin-bottom:12px;box-shadow:0 12px 28px #0005}
+.card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff35;border-radius:50%;right:-45px;top:-60px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 50px #ffffff08}
+.card.sber{background:linear-gradient(130deg,#087d55,#063d38)}.card.t{background:linear-gradient(130deg,#24262c,#111216)}.card.alpha{background:linear-gradient(130deg,#a52b32,#52151e)}.card.vtb{background:linear-gradient(130deg,#1765b4,#172b67)}
+.bank{font-size:17px;font-weight:700}.kind{font-size:12px;opacity:.8;margin-top:3px}.chip{width:34px;height:25px;border:1px solid #ffffff90;border-radius:6px;margin-top:24px;background:linear-gradient(135deg,#ffffff55,#ffffff12)}
+.number{font-size:16px;letter-spacing:2px;margin-top:13px}.bottom{position:absolute;left:20px;right:20px;bottom:17px;display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.section{display:flex;align-items:center;justify-content:space-between;margin:27px 0 12px}.section h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;color:#fff;min-height:75px}.action b{display:block;font-size:14px;margin-bottom:5px}.action span{font-size:12px;color:var(--muted)}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:9px;display:flex;justify-content:space-between;align-items:center}.row small{display:block;color:var(--muted);margin-top:4px}.dot{width:9px;height:9px;border-radius:50%;background:#a9c5ff;display:inline-block;margin-right:8px}
+.notice{font-size:12px;line-height:1.5;color:#b9bdc7;background:#1a1c21;border:1px solid var(--line);padding:13px;border-radius:13px;margin-top:24px}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.modal{display:none;position:fixed;inset:0;background:#0009;align-items:flex-end;justify-content:center;padding:15px}.sheet{width:min(100%,500px);background:#202229;border:1px solid var(--line);border-radius:20px;padding:20px}.sheet h3{margin:0 0 8px}.sheet p{color:var(--muted);font-size:14px;line-height:1.45}.close{background:#343842;color:#fff;border:0;border-radius:12px;padding:12px 16px;width:100%;margin-top:10px}
+footer{text-align:center;color:#777d89;font-size:11px;margin-top:25px}
+
+.cards{min-height:190px}.dots{display:flex;justify-content:center;gap:7px;margin:7px 0 0}.dotbtn{width:7px;height:7px;border-radius:50%;border:0;background:#555b68;padding:0}.dotbtn.active{background:#e5e9f5;width:18px;border-radius:8px}.star{float:right;color:#ffe29a}.empty{height:170px;border:1px dashed #555b68;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;color:#a3a6af;line-height:1.6}.small-empty{height:auto;padding:20px}.wallet-wrap{touch-action:pan-y}
+
+.card{animation:cardIn .32s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.action{transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.action:active{transform:scale(.975);background:#292c34}
+.dotbtn{transition:all .2s ease}
+.sheet{animation:sheetIn .22s ease-out}
+@keyframes sheetIn{from{transform:translateY(18px);opacity:.7}to{transform:translateY(0);opacity:1}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+<main>
+<header><div class="brand">LilyPay</div><div class="pill">ДЕМО · НЕ ДЛЯ ОПЛАТЫ</div></header>
+<h1>Мои карты</h1><p class="sub">Демонстрационный кошелёк на iPhone</p>
+
+<div class="wallet-wrap">
+  <div id="cards" class="cards"></div>
+  <div class="dots" id="dots"></div>
+</div>
+<div class="section"><h2>Быстрые действия</h2><span class="hint">демо-режим</span></div>
+<div class="actions">
+  <button class="action" onclick="setPrimary()"><b>★ Сделать основной</b><span>Выбрать текущую карту</span></button>
+  <button class="action" onclick="openAdd()"><b>＋ Добавить карту</b><span>Только демонстрационная</span></button>
+  <button class="action" onclick="removeCurrent()"><b>− Удалить карту</b><span>Убрать текущую карту</span></button>
+  <button class="action" onclick="addTransaction()"><b>＋ Тестовая покупка</b><span>Добавить запись в историю</span></button>
+</div>
+<div class="section"><h2>Последние операции</h2><button class="hint" style="background:none;border:0;color:#a3a6af" onclick="clearTransactions()">Очистить</button></div>
+<div id="transactions"></div>
+<div class="notice"><b>Важно:</b> это безопасный визуальный прототип. Он не считывает банковские карты, не хранит платёжные данные, не подключается к банкам и не совершает платежи. Настоящая NFC-оплата требует официальной интеграции с банком и платёжной инфраструктурой.</div>
+<div class="notice"><b>Добавить на экран «Домой»:</b> открой эту страницу по HTTPS-адресу в Safari, нажми «Поделиться», затем «На экран Домой». Для локального файла эта функция может быть недоступна.</div>
+<footer>LilyPay prototype · Все номера карт вымышлены</footer>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)hide()">
+  <div class="sheet">
+    <h3 id="mt"></h3><p id="mp"></p>
+    <div id="addFields" style="display:none">
+      <label style="display:block;font-size:13px;margin:12px 0 6px">Название банка</label>
+      <select id="bankName" style="width:100%;padding:12px;border-radius:10px;background:#30333b;color:white;border:1px solid #555">
+        <option>Сбер</option><option>Т-Банк</option><option>Альфа-Банк</option><option>ВТБ</option><option>Другая карта (демо)</option>
+      </select>
+      <label style="display:block;font-size:13px;margin:12px 0 6px">Последние 4 цифры (любые вымышленные)</label>
+      <input id="lastFour" inputmode="numeric" maxlength="4" placeholder="Например, 2468" style="width:100%;padding:12px;border-radius:10px;background:#30333b;color:white;border:1px solid #555">
+      <button class="close" onclick="createCard()">Добавить макет</button>
+    </div>
+    <button class="close" id="modalClose" onclick="hide()">Понятно</button>
+  </div>
+</div>
+<script>
+const defaultCards = [
+ {bank:"Сбер",last:"1234",theme:"sber"},
+ {bank:"Т-Банк",last:"5678",theme:"t"},
+ {bank:"Альфа-Банк",last:"9012",theme:"alpha"},
+ {bank:"ВТБ",last:"3456",theme:"vtb"}
+];
+const themes={"Сбер":"sber","Т-Банк":"t","Альфа-Банк":"alpha","ВТБ":"vtb","Другая карта (демо)":"t"};
+let cards=load("lilypay_cards",defaultCards), primary=load("lilypay_primary",0), current=0;
+let transactions=load("lilypay_transactions",[
+ {name:"Кофейня",date:"Демонстрационная запись",amount:"—"},
+ {name:"Продуктовый магазин",date:"Демонстрационная запись",amount:"—"}
+]);
+function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function save(){try{localStorage.setItem("lilypay_cards",JSON.stringify(cards));localStorage.setItem("lilypay_primary",JSON.stringify(primary));localStorage.setItem("lilypay_transactions",JSON.stringify(transactions))}catch(e){}}
+function render(){
+ if(cards.length===0){document.getElementById("cards").innerHTML='<div class="empty">Карт пока нет.<br>Добавь демонстрационную карту.</div>';document.getElementById("dots").innerHTML="";current=0}
+ else{
+  if(current>=cards.length)current=cards.length-1;
+  document.getElementById("cards").innerHTML=cards.map((c,i)=>`<button class="card ${c.theme}" data-index="${i}" onclick="selectCard(${i})" aria-label="Выбрать ${escapeHtml(c.bank)}" style="display:${i===current?'block':'none'};width:100%;text-align:left;color:white;border:0"><div class="bank">${escapeHtml(c.bank)} ${i===primary?'<span class="star">★</span>':''}</div><div class="kind">${i===primary?'Основная карта':'Демонстрационная карта'}</div><div class="chip"></div><div class="number">•••• &nbsp; •••• &nbsp; •••• &nbsp; ${escapeHtml(c.last)}</div><div class="bottom"><span>ТОЛЬКО МАКЕТ</span><span>НЕ ДЛЯ ОПЛАТЫ</span></div></button>`).join("");
+  document.getElementById("dots").innerHTML=cards.map((_,i)=>`<button class="dotbtn ${i===current?'active':''}" onclick="selectCard(${i})" aria-label="Карта ${i+1}"></button>`).join("");
+ }
+ document.getElementById("transactions").innerHTML=transactions.length?transactions.map(t=>`<div class="row"><div><span class="dot"></span>${escapeHtml(t.name)}<small>${escapeHtml(t.date)}</small></div><b>${escapeHtml(t.amount)}</b></div>`).join(""):'<div class="empty small-empty">Операций пока нет</div>';
+ save();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function selectCard(i){current=i;render()}
+function setPrimary(){if(!cards.length)return show("Нет карт","Сначала добавь демонстрационную карту.");primary=current;render();show("Основная карта изменена","Выбранная карта отмечена звёздочкой. Это настройка только демоверсии.")}
+function openAdd(){document.getElementById("mt").textContent="Добавить карту-макет";document.getElementById("mp").textContent="Не вводи настоящие данные карты. Используй только вымышленные последние 4 цифры.";document.getElementById("addFields").style.display="block";document.getElementById("modalClose").style.display="none";document.getElementById("modal").style.display="flex"}
+function createCard(){const bank=document.getElementById("bankName").value;let last=document.getElementById("lastFour").value.replace(/\D/g,"");if(last.length!==4){document.getElementById("mp").textContent="Нужно указать ровно 4 вымышленные цифры.";return}cards.push({bank,last,theme:themes[bank]||"t"});current=cards.length-1;document.getElementById("addFields").style.display="none";document.getElementById("modalClose").style.display="block";hide();render()}
+function removeCurrent(){if(!cards.length)return;const removed=cards.splice(current,1)[0];if(primary===current)primary=0;else if(primary>current)primary--;current=Math.max(0,current-1);render();show("Карта удалена",removed.bank+" удалена из демонстрационного кошелька.")}
+function addTransaction(){if(!cards.length)return show("Нет карт","Сначала добавь демонстрационную карту.");const names=["Кофейня","Книжный магазин","Продуктовый магазин","Кинотеатр"];transactions.unshift({name:names[Math.floor(Math.random()*names.length)],date:"Тестовая запись · "+new Date().toLocaleString("ru-RU"),amount:"ТЕСТ"});transactions=transactions.slice(0,12);render()}
+function clearTransactions(){transactions=[];render()}
+function show(t,p){document.getElementById("mt").textContent=t;document.getElementById("mp").textContent=p;document.getElementById("addFields").style.display="none";document.getElementById("modalClose").style.display="block";document.getElementById("modal").style.display="flex"}
+function hide(){document.getElementById("modal").style.display="none";document.getElementById("addFields").style.display="none";document.getElementById("modalClose").style.display="block"}
+let touchX=null;document.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.addEventListener("touchend",e=>{if(touchX===null||!cards.length)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55){current=(current+(dx<0?1:-1)+cards.length)%cards.length;render()}touchX=null},{passive:true});
+render();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
